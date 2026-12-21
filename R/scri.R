@@ -184,7 +184,7 @@ scri <- function(
     data.table::fwrite(
       SCRI_analytical_dataset,
       file = file.path(save_intermediate, "SCRI_analytical_dataset.csv")
-    )
+    ) # nolint
   }
 
   # Apply analysis

@@ -24,7 +24,7 @@
 #' results <- apply_analysis(SCRI_data)
 #' }
 apply_analysis <- function(
-  SCRI_analytical_dataset,
+  SCRI_analytical_dataset, # nolint
   reference_date_name,
   reference_window,
   strata_column_name = NULL

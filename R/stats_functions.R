@@ -182,7 +182,7 @@ compute_scri_stats <- function(
     unlist(all_results)
   )
 
-  return(fin_res)
+  fin_res
 }
 
 

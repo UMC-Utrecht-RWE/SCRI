@@ -215,7 +215,7 @@ validate_construct_window <- function(sp_windows_object, window_metadata) {
 #' This function validates model_name against the valid models for SCRI.
 #' @keywords internal
 validate_model_name <- function(model_name) {
-  ValidModels <- get_ValidModels()
+  ValidModels <- get_ValidModels() # nolint
   if (is.null(model_name)) {
     model_name <- get_DefaultModels()
     message(paste0("Model name empty. Selected as default model: ", model_name))

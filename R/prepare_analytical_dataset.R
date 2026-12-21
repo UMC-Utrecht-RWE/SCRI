@@ -30,12 +30,12 @@
 #' @importFrom data.table fifelse
 #' @export
 prepare_analytical_dataset <- function(
-  SCRI_identified_records,
+  SCRI_identified_records, # nolint
   strata_column_name = NULL,
   only_first_date = FALSE
 ) {
   # Create event indicator based on date availability
-  SCRI_identified_records[, event := data.table::fifelse(is.na(date), 0, 1)]
+  SCRI_identified_records[, event := data.table::fifelse(is.na(date), 0, 1)] # nolint
 
   sel_cols <- c(
     "id",
@@ -55,21 +55,22 @@ prepare_analytical_dataset <- function(
     strata_column_name
   )
   # Select relevant columns
-  SCRI_identified_records <- SCRI_identified_records[, ..sel_cols, with = FALSE]
+  SCRI_identified_records <- SCRI_identified_records[, ..sel_cols, with = FALSE] # nolint
 
   # Process based on only_first_date parameter
   if (only_first_date == FALSE) {
     # Sum all events by grouping variables
     SCRI_identified_records <- SCRI_identified_records[,
+      # nolint
       .(event = sum(event)),
       by = by_cols
-    ]
+    ] # nolint
   } else {
     # If only interested in whether there was any event
     SCRI_identified_records <- SCRI_identified_records[,
       .(event = as.integer(any(event > 0))),
       by = by_cols
-    ]
+    ] # nolint
   }
 
   SCRI_identified_records

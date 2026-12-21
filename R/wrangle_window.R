@@ -144,7 +144,7 @@ wrangle_window <- function(
     data("WindowPriority")
 
     print("Generic configuration file was loaded")
-    return(normalize_windows_priority(WindowPriority))
+    normalize_windows_priority(WindowPriority)
   }
 
   check_priority_compatibility <- function(

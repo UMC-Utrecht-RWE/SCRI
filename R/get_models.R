@@ -7,7 +7,7 @@
 #' @export
 get_ValidModels <- function() {
   # Get the loaded data from the package namespace
-  ValidModels <- get("ValidModels", envir = asNamespace("SCRI"))
+  ValidModels <- get("ValidModels", envir = asNamespace("SCRI")) # nolint
 
   ValidModels
 }
@@ -21,7 +21,7 @@ get_ValidModels <- function() {
 #'
 get_DefaultModels <- function() {
   # Get the loaded data from the package namespace
-  DefaultModels <- get("DefaultModels", envir = asNamespace("SCRI"))
+  DefaultModels <- get("DefaultModels", envir = asNamespace("SCRI")) # nolint
 
   # Extract the default model for SCRI design
   if ("design_name" %in% names(DefaultModels)) {
