@@ -48,5 +48,5 @@ rename_anchor <- function(
     skip_absent = TRUE
   )
 
-  return(list(data = study_population, new_names = new_names))
+  list(data = study_population, new_names = new_names)
 }

@@ -11,11 +11,13 @@ prepare_analytical_dataset(
 )
 }
 \arguments{
-\item{SCRI_identified_records}{A data.table containing SCRI identified records with columns:
-id, outcome, window_name, window_length, date}
+\item{SCRI_identified_records}{A data.table containing SCRI identified
+records with columns:
+     id, outcome, window_name, window_length, date}
 
-\item{strata_column_name}{Character string specifying the column name in study_population
-to use for stratification. Default is NULL (no stratification).}
+\item{strata_column_name}{Character string specifying the column name in
+study_population
+     to use for stratification. Default is NULL (no stratification).}
 
 \item{only_first_date}{Logical. If TRUE, only the first event is considered.
 If FALSE, all events are summed. Default is FALSE.}
@@ -24,8 +26,10 @@ If FALSE, all events are summed. Default is FALSE.}
 A data.table with processed data ready for analysis
 }
 \description{
-This function processes a dataset of SCRI (Self Controlled Risk Interval Analysis) identified records
-and prepares it for further analytical use. It can aggregate events by patient ID and
+This function processes a dataset of SCRI (Self Controlled Risk Interval
+Analysis) identified records
+and prepares it for further analytical use. It can aggregate events by
+patient ID and
 optionally merge with a stratification variable.
 }
 \examples{

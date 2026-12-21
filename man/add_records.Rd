@@ -14,21 +14,29 @@ add_records(
 )
 }
 \arguments{
-\item{window_data}{The input data object recording start/end dates of each window per person, after trimming and cleaning. May be a wide or long format, output of wrangle_window}
+\item{window_data}{The input data object recording start/end dates of each
+window per person, after trimming and cleaning. May be a wide or long
+format, output of wrangle_window}
 
-\item{records}{A data table containing records with at minimum: id, date, value columns.}
+\item{records}{A data table containing records with at minimum: id, date,
+value columns.}
 
-\item{only_first_record}{Logical. If TRUE, only keeps the first record per person. Default is FALSE.}
+\item{only_first_record}{Logical. If TRUE, only keeps the first record per
+person. Default is FALSE.}
 
-\item{is_wide_format}{Logical. If TRUE, input window_data is in wide format and needs conversion. Default is TRUE.}
+\item{is_wide_format}{Logical. If TRUE, input window_data is in wide format
+and needs conversion. Default is TRUE.}
 
-\item{start_column_prefix}{A string for the prefix of start date columns in wide format. Default is "start".}
+\item{start_column_prefix}{A string for the prefix of start date columns in
+wide format. Default is "start".}
 
-\item{end_column_prefix}{A string for the prefix of end date columns in wide format. Default is "end".}
+\item{end_column_prefix}{A string for the prefix of end date columns in wide
+format. Default is "end".}
 }
 \value{
 A data table with the result of the query.
 }
 \description{
-This function identifies all records within the records that fall within a window specified in the window_data table in the start and end columns.
+This function identifies all records within the records that fall within a
+window specified in the window_data table in the start and end columns.
 }

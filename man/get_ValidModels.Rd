@@ -10,5 +10,6 @@ get_ValidModels()
 A data frame of available models
 }
 \description{
-This function returns a data frame of valid SCRI models along with their descriptions.
+This function returns a data frame of valid SCRI models along with their
+descriptions.
 }

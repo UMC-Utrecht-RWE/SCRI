@@ -95,5 +95,5 @@ construct_window <- function(
   )
 
   # return output
-  return(studypop_wide_output)
+  studypop_wide_output
 }

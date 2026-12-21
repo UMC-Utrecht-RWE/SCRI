@@ -7,20 +7,25 @@
 \format{
 A data frame with 2 rows and 2 columns:
 \describe{
-  \item{model_name}{Character. Unique identifier for the model (e.g., "log_reg", "lin_reg").}
-  \item{description}{Character. User-facing description explaining what the model does and when to use it.}
+  \item{model_name}{Character. Unique identifier for the model
+    (e.g., "log_reg", "lin_reg").}
+  \item{description}{Character. User-facing description explaining what
+    the model does and when to use it.}
 }
 }
 \usage{
 ValidModels
 }
 \description{
-A dataset containing all statistical models available for use in self-controlled risk interval (SCRI) analysis
-and related study designs. This registry defines the complete set of supported models and their descriptions.
+A dataset containing all statistical models available for use in
+self-controlled risk interval (SCRI) analysis and related study designs.
+This registry defines the complete set of supported models and their
+descriptions.
 }
 \details{
-This dataset is used by \code{\link{get_ValidModels}} to retrieve available models.
-When adding new models to SCRI, add a corresponding row to this dataset.
+This dataset is used by \code{\link{get_ValidModels}} to retrieve
+available models. When adding new models to SCRI, add a corresponding row
+to this dataset.
 
 The current valid models are:
 \itemize{

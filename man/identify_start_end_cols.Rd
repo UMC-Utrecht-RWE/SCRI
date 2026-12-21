@@ -7,7 +7,8 @@
 identify_start_end_cols(data)
 }
 \arguments{
-\item{data}{A data.table containing columns with names starting with "start_" and "end_"}
+\item{data}{A data.table containing columns with names starting with "start_"
+and "end_"}
 }
 \value{
 A list with two elements:
@@ -15,7 +16,9 @@ A list with two elements:
   \item{end_names}{Character vector of column names starting with "end_"}
 }
 \description{
-This function identifies columns in a data.table that follow the naming convention
-of starting with "start_" or "end_". It's used for identifying time window columns.
+This function identifies columns in a data.table that follow the naming
+convention
+of starting with "start_" or "end_". It's used for identifying time window
+columns.
 }
 \keyword{internal}

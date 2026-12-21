@@ -18,5 +18,5 @@ identify_start_end_cols <- function(data) {
   # convention for columns)
   start_names <- names(data)[grep("^start_", names(data))]
   end_names <- names(data)[grep("^end_", names(data))]
-  return(list("start_names" = start_names, "end_names" = end_names))
+  list("start_names" = start_names, "end_names" = end_names)
 }

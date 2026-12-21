@@ -22,4 +22,8 @@ importFrom(stats,
   na.omit,
   start
 )
-importFrom(survival, strata, coxph, Surv)
+importFrom(survival,
+  Surv,
+  coxph,
+  strata
+)

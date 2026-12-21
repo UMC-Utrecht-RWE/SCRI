@@ -124,5 +124,5 @@ apply_analysis <- function(
     }
   }
 
-  return(df_res)
+  df_res
 }

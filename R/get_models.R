@@ -9,7 +9,7 @@ get_ValidModels <- function() {
   # Get the loaded data from the package namespace
   ValidModels <- get("ValidModels", envir = asNamespace("SCRI"))
 
-  return(ValidModels)
+  ValidModels
 }
 
 #' Get Default SCRI Model
@@ -38,5 +38,5 @@ get_DefaultModels <- function() {
   if (length(default_model) == 0) {
     stop("No default model is configured for SCRI")
   }
-  return(default_model)
+  default_model
 }

@@ -12,22 +12,27 @@ apply_analysis(
 )
 }
 \arguments{
-\item{SCRI_analytical_dataset}{A `data.table` containing the analytical dataset,
+\item{SCRI_analytical_dataset}{A `data.table` containing the analytical
+  dataset,
 including variables: `length`, `outcome`, and others required for SCRI.}
 
 \item{reference_date_name}{A name of the reference date e.g.: covid_vaccine_1}
 
-\item{reference_window}{A name of the window to which we want to compare this 
-has to be a combination between window_name and reerence name e.g: clean_lookback_pre_covid_vaccine_1}
+\item{reference_window}{A name of the window to which we want to compare this
+has to be a combination between window_name and reerence name e.g:
+clean_lookback_pre_covid_vaccine_1}
 
-\item{strata_column_name}{A name of a strata column used to stratify the analysis}
+\item{strata_column_name}{A name of a strata column used to stratify the
+analysis}
 }
 \value{
 A data frame with the combined SCRI results for all outcomes.
 }
 \description{
-This function applies Self Controlled Risk Interval Analysis (SCRI) statistics computation
-across each unique outcome in the input analytical dataset. It prepares the data,
+This function applies Self Controlled Risk Interval Analysis (SCRI)
+statistics computation
+across each unique outcome in the input analytical dataset. It prepares the
+data,
 loops over outcomes, and aggregates the computed statistics.
 }
 \examples{

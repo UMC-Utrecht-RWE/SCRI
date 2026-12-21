@@ -13,13 +13,16 @@ melt_window_data(
 \arguments{
 \item{window_data}{A data table in wide format.}
 
-\item{start_column_prefix}{A string that defines the prefix for the start of a window. Default is "start".}
+\item{start_column_prefix}{A string that defines the prefix for the start of
+a window. Default is "start".}
 
-\item{end_column_prefix}{A string that defines the prefix for the end of a window. Default is "end".}
+\item{end_column_prefix}{A string that defines the prefix for the end of a
+window. Default is "end".}
 }
 \value{
 A data table in long format.
 }
 \description{
-This function takes windows_trimmed in a wide format and transforms it in a long format.
+This function takes windows_trimmed in a wide format and transforms it in a
+long format.
 }

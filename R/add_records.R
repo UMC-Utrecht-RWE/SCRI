@@ -148,7 +148,7 @@ add_records <- function(
   ]
   results[is.na(window_length) | window_length < 1L, window_length := 0L]
 
-  return(results)
+  results
 }
 
 #' melt_window_data
@@ -209,5 +209,5 @@ melt_window_data <- function(
     value.var = "value"
   )
 
-  return(long_window_data)
+  long_window_data
 }

@@ -72,5 +72,5 @@ prepare_analytical_dataset <- function(
     ]
   }
 
-  return(SCRI_identified_records)
+  SCRI_identified_records
 }

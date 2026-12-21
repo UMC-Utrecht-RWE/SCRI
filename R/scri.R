@@ -201,5 +201,5 @@ scri <- function(
     )
   }
 
-  return(results_analysis)
+  results_analysis
 }

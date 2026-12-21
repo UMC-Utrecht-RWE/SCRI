@@ -89,7 +89,7 @@ wrangle_window <- function(
     cols_dt[, window_name := sub("^start_", "", start_col)]
     cols_dt[, end_col := paste0("end_", window_name)]
     cols_dt <- cols_dt[end_col %in% end_cols]
-    return(cols_dt[])
+    cols_dt[]
   }
 
   # Normalize priority metadata into long format:
@@ -133,7 +133,7 @@ wrangle_window <- function(
     long_x[, priority := toupper(trimws(priority))]
     long_x <- long_x[long_x[["priority"]] %in% c("A", "B")]
     keep_cols <- c("dose_n_window", "dose_n_plus_1_window", "priority")
-    return(long_x[, keep_cols, with = FALSE])
+    long_x[, keep_cols, with = FALSE]
   }
 
   read_windows_priority <- function(priority_obj) {
@@ -315,10 +315,11 @@ wrangle_window <- function(
     min_date_ignore_na <- function(.SD) {
       non_na_dates <- na.omit(as.vector(unlist(.SD)))
       if (length(non_na_dates) == 0) {
-        return(NA)
+        res <- NA
       } else {
-        return(min(non_na_dates))
+        res <- min(non_na_dates)
       }
+      res
     }
 
     # create internal censoring date
@@ -360,5 +361,5 @@ wrangle_window <- function(
   # 3. Chek if end_{window}_{n} < start_{window}_{n}; if so, set both both
   # dates to NA.
 
-  return(sp_windows_object)
+  sp_windows_object
 }
