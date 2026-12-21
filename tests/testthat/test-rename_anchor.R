@@ -52,7 +52,8 @@ test_that("rename_anchor renames multiple columns correctly", {
     end_date = as.Date(c("2023-06-30", "2023-07-31", "2023-08-31"))
   )
   # Test with custom prefix for all date columns
-  result2 <- rename_anchor(test_data,
+  result2 <- rename_anchor(
+    test_data,
     c("index_date", "cohort_entry", "end_date"),
     prefix_name = "ref_"
   )

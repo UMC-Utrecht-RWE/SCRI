@@ -12,9 +12,11 @@
 #' @importFrom data.table :=
 #' @export
 #'
-wrangle_window <- function(sp_windows_object,
-                           censoring_dates = NULL,
-                           windows_priority = NULL) {
+wrangle_window <- function(
+  sp_windows_object,
+  censoring_dates = NULL,
+  windows_priority = NULL
+) {
   # obtain window names (assumes input is data.table, has this naming
   # convention for columns)
   start_end_names <- identify_start_end_cols(sp_windows_object)
@@ -97,7 +99,9 @@ wrangle_window <- function(sp_windows_object,
       return(NULL)
     }
 
-    if (!data.table::is.data.table(x)) x <- data.table::as.data.table(x)
+    if (!data.table::is.data.table(x)) {
+      x <- data.table::as.data.table(x)
+    }
 
     required_long <- c("dose_n_window", "dose_n_plus_1_window", "priority")
     if (all(required_long %in% names(x))) {
@@ -143,9 +147,11 @@ wrangle_window <- function(sp_windows_object,
     return(normalize_windows_priority(WindowPriority))
   }
 
-  check_priority_compatibility <- function(priority_long,
-                                           parsed_cols,
-                                           using_generic_config) {
+  check_priority_compatibility <- function(
+    priority_long,
+    parsed_cols,
+    using_generic_config
+  ) {
     if (is.null(priority_long) || nrow(priority_long) == 0) {
       return(invisible(NULL))
     }
@@ -256,7 +262,9 @@ wrangle_window <- function(sp_windows_object,
               dose_n_window == w1 & dose_n_plus_1_window == w2,
               priority
             ]
-            if (length(rule) == 0 || is.na(rule[1])) next
+            if (length(rule) == 0 || is.na(rule[1])) {
+              next
+            }
             rule <- rule[1]
 
             start_n <- data[[col1_start]][idx_n]
@@ -298,7 +306,6 @@ wrangle_window <- function(sp_windows_object,
     priority_long = priority_long,
     parsed_cols = parsed_cols
   )
-
 
   if (length(censoring_dates) == 1) {
     sp_windows_object[, int_censdate := censoring_dates]
@@ -350,10 +357,8 @@ wrangle_window <- function(sp_windows_object,
   # remove internal censoring date column
   sp_windows_object[, int_censdate := NULL]
 
-
   # 3. Chek if end_{window}_{n} < start_{window}_{n}; if so, set both both
   # dates to NA.
-
 
   return(sp_windows_object)
 }

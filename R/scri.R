@@ -63,18 +63,20 @@
 #' )
 #' }
 #'
-scri <- function(study_population,
-                 window_metadata,
-                 window_priority,
-                 records_table,
-                 time_varying_table = NULL,
-                 reference_date_name,
-                 reference_window,
-                 start_followup_criteria,
-                 end_followup_criteria,
-                 strata_column_name = NULL,
-                 only_first_date = TRUE,
-                 save_intermediate = NULL) {
+scri <- function(
+  study_population,
+  window_metadata,
+  window_priority,
+  records_table,
+  time_varying_table = NULL,
+  reference_date_name,
+  reference_window,
+  start_followup_criteria,
+  end_followup_criteria,
+  strata_column_name = NULL,
+  only_first_date = TRUE,
+  save_intermediate = NULL
+) {
   # Check input
   if (!is.logical(only_first_date) || length(only_first_date) != 1) {
     stop("`only_first_date` must be a single logical (TRUE or FALSE).")
@@ -142,7 +144,9 @@ scri <- function(study_population,
   # Identify the outcomes that occurred within each window after they have
   # been altered or cleaned.
   scri_indentified_records <- add_records(
-    scri_computed_windows_cleaned, records_table, only_first_date
+    scri_computed_windows_cleaned,
+    records_table,
+    only_first_date
   )
   if (!is.null(save_intermediate)) {
     data.table::fwrite(
@@ -156,13 +160,15 @@ scri <- function(study_population,
   # records that fall within the windows?
   if (!is.null(time_varying_table)) {
     scri_indentified_records <- apply_timevarying(
-      scri_indentified_records, time_varying_table
+      scri_indentified_records,
+      time_varying_table
     )
     if (!is.null(save_intermediate)) {
       data.table::fwrite(
         scri_indentified_records,
         file = file.path(
-          save_intermediate, "scri_indentified_records_timevar.csv"
+          save_intermediate,
+          "scri_indentified_records_timevar.csv"
         )
       )
     }

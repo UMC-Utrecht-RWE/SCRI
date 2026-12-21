@@ -22,9 +22,11 @@
 #'
 #' @export
 #'
-compute_scri_stats <- function(SCRI_analytical_dataset,
-                               reference_window,
-                               i_outcome) {
+compute_scri_stats <- function(
+  SCRI_analytical_dataset,
+  reference_window,
+  i_outcome
+) {
   # Get unique window names from the dataset
   unique_windows <- unique(SCRI_analytical_dataset$window_name)
 
@@ -60,10 +62,12 @@ compute_scri_stats <- function(SCRI_analytical_dataset,
 
   # Reference window must be the baseline level for IRRs to be relative to it
   if (reference_window %in% clean_data$window_name) {
-    clean_data[, window_name := stats::relevel(
-      factor(window_name),
-      ref = reference_window
-    )]
+    clean_data[,
+      window_name := stats::relevel(
+        factor(window_name),
+        ref = reference_window
+      )
+    ]
   }
 
   crmod <- log_reg(crudemodel_chr, "crude", i_outcome, clean_data)
@@ -82,32 +86,59 @@ compute_scri_stats <- function(SCRI_analytical_dataset,
 
     if (n_event_comp == 0 || n_event_ref == 0) {
       print(paste0(
-        "[SCRI] No events in ", comp_window, " or ", reference_window,
-        " windows for ", i_outcome
+        "[SCRI] No events in ",
+        comp_window,
+        " or ",
+        reference_window,
+        " windows for ",
+        i_outcome
       ))
       window_res <- list()
       window_res[[paste0("irr_", comp_window, "_vs_", reference_window)]] <- -88
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window, "_lowci"
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window,
+        "_lowci"
       )]] <- -88
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window, "_upci"
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window,
+        "_upci"
       )]] <- -88
     } else if (is.character(crmod)) {
       # If this is character string then a warning or error has occurred
       print(paste0(
-        "[SCRI] for ", comp_window, " vs ", reference_window, " model, ",
-        i_outcome, " model fit returns ", crmod
+        "[SCRI] for ",
+        comp_window,
+        " vs ",
+        reference_window,
+        " model, ",
+        i_outcome,
+        " model fit returns ",
+        crmod
       ))
       window_res <- list()
       window_res[[paste0("irr_", comp_window, "_vs_", reference_window)]] <- -88
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window, "_lowci"
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window,
+        "_lowci"
       )]] <- -88
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window, "_upci"
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window,
+        "_upci"
       )]] <- -88
-    } else { # Otherwise, compute summary statistics
+    } else {
+      # Otherwise, compute summary statistics
       ci <- summary(crmod)$conf.int
       row_name <- paste0("window_name", comp_window)
       ci <- if (row_name %in% rownames(ci)) {
@@ -115,24 +146,36 @@ compute_scri_stats <- function(SCRI_analytical_dataset,
       } else {
         rep(-88, 4)
       }
-      if (any(!is.finite(ci))) ci[] <- -88
+      if (any(!is.finite(ci))) {
+        ci[] <- -88
+      }
 
       window_res <- list()
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window
       )]] <- unname(ci[1])
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window, "_lowci"
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window,
+        "_lowci"
       )]] <- unname(ci[3])
       window_res[[paste0(
-        "irr_", comp_window, "_vs_", reference_window, "_upci"
+        "irr_",
+        comp_window,
+        "_vs_",
+        reference_window,
+        "_upci"
       )]] <- unname(ci[4])
     }
 
     # Add results to the main results list
     all_results <- c(all_results, window_res)
   }
-
 
   fin_res <- c(
     count_res,
@@ -150,14 +193,18 @@ log_reg <- function(model_formula, model_type, outcome, data) {
     },
     error = function(cond) {
       paste(
-        "Model fitting returning error for ", model_type, " model, ",
+        "Model fitting returning error for ",
+        model_type,
+        " model, ",
         outcome
       )
       conditionMessage(cond)
     },
     warning = function(cond) {
       paste(
-        "Model fitting returning warning for ", model_type, " model, ",
+        "Model fitting returning warning for ",
+        model_type,
+        " model, ",
         outcome
       )
       conditionMessage(cond)

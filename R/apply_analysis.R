@@ -23,10 +23,12 @@
 #' \dontrun{
 #' results <- apply_analysis(SCRI_data)
 #' }
-apply_analysis <- function(SCRI_analytical_dataset,
-                           reference_date_name,
-                           reference_window,
-                           strata_column_name = NULL) {
+apply_analysis <- function(
+  SCRI_analytical_dataset,
+  reference_date_name,
+  reference_window,
+  strata_column_name = NULL
+) {
   # Input validation ----
   if (!data.table::is.data.table(SCRI_analytical_dataset)) {
     stop("`SCRI_analytical_dataset` must be a data.table.")
@@ -47,7 +49,8 @@ apply_analysis <- function(SCRI_analytical_dataset,
   known_dates <- unique(SCRI_analytical_dataset$reference_date_name)
   if (!(reference_date_name %in% known_dates)) {
     stop(paste0(
-      "`reference_date_name` (", reference_date_name,
+      "`reference_date_name` (",
+      reference_date_name,
       ") not found in `reference_date_name` column of the dataset."
     ))
   }
@@ -58,7 +61,8 @@ apply_analysis <- function(SCRI_analytical_dataset,
 
   if (!(reference_window %in% unique(SCRI_analytical_dataset$window_name))) {
     stop(paste0(
-      "`reference_window` (", reference_window,
+      "`reference_window` (",
+      reference_window,
       ") not found in `window_name` column of the dataset."
     ))
   }
@@ -68,7 +72,8 @@ apply_analysis <- function(SCRI_analytical_dataset,
       stop("`strata_column_name` must be a character vector or NULL.")
     }
     invalid_strata <- setdiff(
-      strata_column_name, names(SCRI_analytical_dataset)
+      strata_column_name,
+      names(SCRI_analytical_dataset)
     )
     if (length(invalid_strata) > 0) {
       stop(
@@ -82,9 +87,13 @@ apply_analysis <- function(SCRI_analytical_dataset,
   df_res <- data.table::data.table(NULL)
   # create a log length variable to apply compute_SCRI_stats
   SCRI_analytical_dataset[, log_length := log(as.numeric(window_length))]
-  SCRI_analytical_dataset[, reference_window := paste0(
-    reference_date_name, "_", reference_window
-  )]
+  SCRI_analytical_dataset[,
+    reference_window := paste0(
+      reference_date_name,
+      "_",
+      reference_window
+    )
+  ]
   outcome_list <- unique(SCRI_analytical_dataset$outcome)
 
   if (!is.null(strata_column_name) && length(strata_column_name) >= 1) {
@@ -92,8 +101,9 @@ apply_analysis <- function(SCRI_analytical_dataset,
       SCRI_analytical_dataset[, strata := get(i_strata)]
       for (i_outcome in outcome_list) {
         this_est <- compute_scri_stats(
-          SCRI_analytical_dataset =
-            SCRI_analytical_dataset[outcome %in% i_outcome],
+          SCRI_analytical_dataset = SCRI_analytical_dataset[
+            outcome %in% i_outcome
+          ],
           reference_window = reference_window,
           i_outcome = i_outcome
         )
@@ -104,8 +114,9 @@ apply_analysis <- function(SCRI_analytical_dataset,
     for (i_outcome in outcome_list) {
       SCRI_analytical_dataset[, strata := "1"]
       this_est <- compute_scri_stats(
-        SCRI_analytical_dataset =
-          SCRI_analytical_dataset[outcome %in% i_outcome],
+        SCRI_analytical_dataset = SCRI_analytical_dataset[
+          outcome %in% i_outcome
+        ],
         reference_window = reference_window,
         i_outcome = i_outcome
       )

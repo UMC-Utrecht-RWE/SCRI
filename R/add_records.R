@@ -21,14 +21,16 @@
 #' @export
 #'
 
-add_records <- function(window_data,
-                        # record table of interest, minimum expected columns
-                        # are: id, date, value
-                        records,
-                        only_first_record = TRUE,
-                        is_wide_format = TRUE,
-                        start_column_prefix = "start",
-                        end_column_prefix = "end") {
+add_records <- function(
+  window_data,
+  # record table of interest, minimum expected columns
+  # are: id, date, value
+  records,
+  only_first_record = TRUE,
+  is_wide_format = TRUE,
+  start_column_prefix = "start",
+  end_column_prefix = "end"
+) {
   # Convert to long format if needed
   window_data <- if (is_wide_format) {
     melt_window_data(
@@ -61,10 +63,16 @@ add_records <- function(window_data,
             window_name,
             window_length,
             date,
-            ", start_column_prefix, ",
-            ", end_column_prefix, "
+            ",
+    start_column_prefix,
+    ",
+            ",
+    end_column_prefix,
+    "
     FROM (
-      SELECT *", rank_clause, "
+      SELECT *",
+    rank_clause,
+    "
       FROM (
         SELECT DISTINCT
           t1.id,
@@ -72,18 +80,33 @@ add_records <- function(window_data,
           t1.outcome,
           t1.reference_date_name,
           t1.window_name,
-          (t1.", end_column_prefix, " - t1.", start_column_prefix,
+          (t1.",
+    end_column_prefix,
+    " - t1.",
+    start_column_prefix,
     ") AS window_length,
-          t1.", start_column_prefix, " AS ", start_column_prefix, ",
-          t1.", end_column_prefix, " AS ", end_column_prefix, "
+          t1.",
+    start_column_prefix,
+    " AS ",
+    start_column_prefix,
+    ",
+          t1.",
+    end_column_prefix,
+    " AS ",
+    end_column_prefix,
+    "
         FROM window_data t1
         INNER JOIN records t2
         ON t1.id = t2.id
-           AND t2.date BETWEEN t1.", start_column_prefix, " AND t1.",
-    end_column_prefix, "
+           AND t2.date BETWEEN t1.",
+    start_column_prefix,
+    " AND t1.",
+    end_column_prefix,
+    "
            AND t1.outcome = t2.outcome
       )
-    )", filter_clause
+    )",
+    filter_clause
   )
 
   # Execute query and convert date columns
@@ -97,21 +120,32 @@ add_records <- function(window_data,
     }
   }
 
-  results <- data.table::merge.data.table(window_data,
+  results <- data.table::merge.data.table(
+    window_data,
     results,
     by.x = c(
-      "id", "reference_date_name", "outcome", "window_name",
-      start_column_prefix, end_column_prefix
+      "id",
+      "reference_date_name",
+      "outcome",
+      "window_name",
+      start_column_prefix,
+      end_column_prefix
     ),
     by.y = c(
-      "id", "reference_date_name", "outcome", "window_name",
-      start_column_prefix, end_column_prefix
+      "id",
+      "reference_date_name",
+      "outcome",
+      "window_name",
+      start_column_prefix,
+      end_column_prefix
     ),
     all = TRUE
   )
-  results[, window_length := as.integer(
-    get(end_column_prefix) - get(start_column_prefix)
-  )]
+  results[,
+    window_length := as.integer(
+      get(end_column_prefix) - get(start_column_prefix)
+    )
+  ]
   results[is.na(window_length) | window_length < 1L, window_length := 0L]
 
   return(results)
@@ -132,9 +166,11 @@ add_records <- function(window_data,
 #'
 #' @importFrom data.table .SD
 #' @export
-melt_window_data <- function(window_data,
-                             start_column_prefix = "start",
-                             end_column_prefix = "end") {
+melt_window_data <- function(
+  window_data,
+  start_column_prefix = "start",
+  end_column_prefix = "end"
+) {
   # Identification of the date columns defining the start and end of a window
   windows_start <- names(window_data)[
     stringr::str_detect(names(window_data), paste0("^", start_column_prefix))
@@ -159,12 +195,16 @@ melt_window_data <- function(window_data,
 
   # Splitting the variable column to identify whether the row has a start or
   # end value of a window
-  long_window_data[, c("type", "window_name") := data.table::tstrsplit(
-    sub("_", " ", variable), " "
-  )][, variable := NULL]
+  long_window_data[,
+    c("type", "window_name") := data.table::tstrsplit(
+      sub("_", " ", variable),
+      " "
+    )
+  ][, variable := NULL]
 
   # Casting to long format but only the date values
-  long_window_data <- data.table::dcast(long_window_data,
+  long_window_data <- data.table::dcast(
+    long_window_data,
     ... ~ factor(type, levels = c(start_column_prefix, end_column_prefix)),
     value.var = "value"
   )

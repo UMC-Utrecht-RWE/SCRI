@@ -17,11 +17,14 @@
 #'   window_metadata
 #' @importFrom data.table :=
 
-construct_window <- function(study_population,
-                             window_metadata,
-                             reference_date_name,
-                             id_column = "id") {
-  studypop_long <- data.table::melt(study_population,
+construct_window <- function(
+  study_population,
+  window_metadata,
+  reference_date_name,
+  id_column = "id"
+) {
+  studypop_long <- data.table::melt(
+    study_population,
     id.vars = id_column,
     measure.vars = unique(reference_date_name),
     variable.name = c("reference_date_name"),
@@ -30,7 +33,8 @@ construct_window <- function(study_population,
   )
   # add back columns
   studypop_long <- data.table::merge.data.table(
-    studypop_long, study_population,
+    studypop_long,
+    study_population,
     by = id_column
   )
 
@@ -50,8 +54,11 @@ construct_window <- function(study_population,
   window_metadata[, key := NULL]
 
   # merge with scri metadata to get the window information
-  studypop_long <- data.table::merge.data.table(studypop_long, window_metadata,
-    by = c("reference_date_name"), allow.cartesian = TRUE
+  studypop_long <- data.table::merge.data.table(
+    studypop_long,
+    window_metadata,
+    by = c("reference_date_name"),
+    allow.cartesian = TRUE
   )
 
   # calculate start and end date of each window
@@ -73,15 +80,18 @@ construct_window <- function(study_population,
 
   # then merge with the input object
   reference_cols_to_drop <- intersect(
-    reference_date_name, names(study_population)
+    reference_date_name,
+    names(study_population)
   )
-  study_population_no_ref <- study_population[
-    , setdiff(names(study_population), reference_cols_to_drop),
+  study_population_no_ref <- study_population[,
+    setdiff(names(study_population), reference_cols_to_drop),
     with = FALSE
   ]
   studypop_wide_output <- data.table::merge.data.table(
-    study_population_no_ref, studypop_wide,
-    by = id_column, all.x = TRUE
+    study_population_no_ref,
+    studypop_wide,
+    by = id_column,
+    all.x = TRUE
   )
 
   # return output

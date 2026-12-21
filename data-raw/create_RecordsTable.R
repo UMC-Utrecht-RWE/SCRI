@@ -12,8 +12,12 @@
 create_records_table <- function(study_population, seed = 123) {
   set.seed(seed)
 
-  if (!"id" %in% names(study_population)) stop("study_population must include 'id'.")
-  if (!"covid_vaccine_1" %in% names(study_population)) stop("study_population must include 'covid_vaccine_1'.")
+  if (!"id" %in% names(study_population)) {
+    stop("study_population must include 'id'.")
+  }
+  if (!"covid_vaccine_1" %in% names(study_population)) {
+    stop("study_population must include 'covid_vaccine_1'.")
+  }
 
   outcomes <- c("myocarditis", "pericarditis")
   rows <- lapply(seq_len(nrow(study_population)), function(i) {

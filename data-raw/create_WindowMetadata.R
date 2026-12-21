@@ -7,7 +7,9 @@
 #'
 #' @return A `data.table` with columns `outcome`, `window_name`, `start_window`,
 #'   and `length_window`.
-create_window_metadata <- function(outcomes = c("myocarditis", "pericarditis")) {
+create_window_metadata <- function(
+  outcomes = c("myocarditis", "pericarditis")
+) {
   base_windows <- data.table::data.table(
     window_name = c("control", "induction", "risk", "washout"),
     start_window = c(-365, 1, 43, 74),
@@ -18,7 +20,10 @@ create_window_metadata <- function(outcomes = c("myocarditis", "pericarditis")) 
     copy(base_windows)[, outcome := i_outcome]
   }))
 
-  setcolorder(windows_data, c("outcome", "window_name", "start_window", "length_window"))
+  setcolorder(
+    windows_data,
+    c("outcome", "window_name", "start_window", "length_window")
+  )
   return(windows_data[])
 }
 

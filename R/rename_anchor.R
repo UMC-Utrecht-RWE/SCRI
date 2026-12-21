@@ -35,11 +35,14 @@
 #' @importFrom data.table setnames
 #' @keywords internal
 #'
-rename_anchor <- function(study_population,
-                          reference_date_name,
-                          prefix_name = "anch_") {
+rename_anchor <- function(
+  study_population,
+  reference_date_name,
+  prefix_name = "anch_"
+) {
   new_names <- paste0(prefix_name, seq(1, length(reference_date_name)))
-  data.table::setnames(study_population,
+  data.table::setnames(
+    study_population,
     reference_date_name,
     new_names,
     skip_absent = TRUE

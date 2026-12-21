@@ -28,7 +28,6 @@ test_that("construct_window returns expected object type and dose-row shape", {
     reference_date_name = c("FIRST_VAC", "SECOND_VAC")
   )
 
-
   # retain all input rows
   # output now has one row per reference date and outcome
   expect_equal(

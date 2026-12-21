@@ -159,7 +159,11 @@ test_that("validate_window_metadata compares only within an outcome", {
 # validate_construct_window ----
 test_that("validate_construct_window passes with matching start/end columns", {
   sp_windows <- data.table::data.table(
-    id = "1", start_control = 1, end_control = 2, start_risk = 3, end_risk = 4
+    id = "1",
+    start_control = 1,
+    end_control = 2,
+    start_risk = 3,
+    end_risk = 4
   )
   expect_no_error(validate_construct_window(sp_windows, make_wm()))
 })

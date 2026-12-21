@@ -26,7 +26,8 @@ get_DefaultModels <- function() {
   # Extract the default model for SCRI design
   if ("design_name" %in% names(DefaultModels)) {
     default_model <- DefaultModels[
-      DefaultModels$design_name == "scri", "model_name"
+      DefaultModels$design_name == "scri",
+      "model_name"
     ]
   } else {
     # Fallback: assume first row is the default if design_name column

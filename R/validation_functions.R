@@ -4,10 +4,12 @@
 #' @param extra_date_columns A list of extra date columns
 #' @keywords internal
 
-validate_study_population <- function(data,
-                                      reference_date_name,
-                                      strata_column_name = NULL,
-                                      extra_date_columns = NULL) {
+validate_study_population <- function(
+  data,
+  reference_date_name,
+  strata_column_name = NULL,
+  extra_date_columns = NULL
+) {
   assertthat::assert_that(
     data.table::is.data.table(data),
     msg = "StudyPopulation must be a data table"
@@ -21,7 +23,8 @@ validate_study_population <- function(data,
 
   # Check required columns exist
   missing_cols <- required_cols[!required_cols %in% colnames(data)]
-  assertthat::assert_that(length(missing_cols) == 0,
+  assertthat::assert_that(
+    length(missing_cols) == 0,
     msg = paste0(
       "StudyPopulation is missing required columns: ",
       paste(missing_cols, collapse = ", ")
@@ -37,9 +40,11 @@ validate_study_population <- function(data,
   # Validate dynamic date columns
   if (!is.null(reference_date_name)) {
     invisible(lapply(reference_date_name, function(col_name) {
-      assertthat::assert_that(inherits(data[[col_name]], "Date"),
+      assertthat::assert_that(
+        inherits(data[[col_name]], "Date"),
         msg = paste0(
-          "StudyPopulation: Reference date column '", col_name,
+          "StudyPopulation: Reference date column '",
+          col_name,
           "' must be Date"
         )
       )
@@ -52,14 +57,16 @@ validate_study_population <- function(data,
       assertthat::assert_that(
         inherits(data[[col_name]], "character") || is.numeric(data[[col_name]]),
         msg = paste0(
-          "StudyPopulation: Strata column '", col_name,
+          "StudyPopulation: Strata column '",
+          col_name,
           "' must be numeric or character"
         )
       )
       assertthat::assert_that(
         all(!is.na(data[[col_name]])),
         msg = paste0(
-          "StudyPopulation: Strata column '", col_name,
+          "StudyPopulation: Strata column '",
+          col_name,
           "' contains missing (NA) values"
         )
       )
@@ -69,7 +76,8 @@ validate_study_population <- function(data,
   # Validate dynamic date columns
   if (!is.null(extra_date_columns)) {
     invisible(lapply(extra_date_columns, function(col_name) {
-      assertthat::assert_that(inherits(data[[col_name]], "Date"),
+      assertthat::assert_that(
+        inherits(data[[col_name]], "Date"),
         msg = paste0("Column '", col_name, "' must be Date")
       )
     }))
@@ -87,16 +95,20 @@ validate_study_population <- function(data,
 #' @keywords internal
 
 validate_window_metadata <- function(data, error_on_overlap = FALSE) {
-  assertthat::assert_that(data.table::is.data.table(data),
+  assertthat::assert_that(
+    data.table::is.data.table(data),
     msg = "WindowMetadata must be a data.table"
   )
 
   # convert if necessary
-  if (!data.table::is.data.table(data)) data <- as.data.table(data)
+  if (!data.table::is.data.table(data)) {
+    data <- as.data.table(data)
+  }
 
   required_cols <- c("outcome", "window_name", "start_window", "length_window")
   missing_cols <- required_cols[!required_cols %in% colnames(data)]
-  assertthat::assert_that(length(missing_cols) == 0,
+  assertthat::assert_that(
+    length(missing_cols) == 0,
     msg = paste0(
       "WindowMetadata is missing required columns: ",
       paste(missing_cols, collapse = ", ")
@@ -136,19 +148,25 @@ validate_window_metadata <- function(data, error_on_overlap = FALSE) {
         previous_end = data.table::shift(end, type = "lag", fill = -Inf),
         previous_window = data.table::shift(window_name, type = "lag")
       )]
-      dt[previous_end >= start, .(
-        overlapping_windows = paste(previous_window, "and", window_name),
-        start, end,
-        previous_end
-      )]
+      dt[
+        previous_end >= start,
+        .(
+          overlapping_windows = paste(previous_window, "and", window_name),
+          start,
+          end,
+          previous_end
+        )
+      ]
     },
     by = .(outcome)
   ]
 
   if (nrow(overlaps_found) > 0) {
     overlap_report <- overlaps_found[, paste0(
-      "outcome = ", outcome,
-      " are overlapping on: ", overlapping_windows
+      "outcome = ",
+      outcome,
+      " are overlapping on: ",
+      overlapping_windows
     )]
 
     msg <- paste0(
@@ -202,10 +220,12 @@ validate_model_name <- function(model_name) {
     model_name <- get_DefaultModels()
     message(paste0("Model name empty. Selected as default model: ", model_name))
   }
-  assertthat::assert_that(is.character(model_name),
+  assertthat::assert_that(
+    is.character(model_name),
     msg = "Input 'model_name' must be character"
   )
-  assertthat::assert_that(any(model_name %in% ValidModels$model_name),
+  assertthat::assert_that(
+    any(model_name %in% ValidModels$model_name),
     msg = paste0(
       "Invalid 'model_name' inputted. ",
       "Use get_ValidModels() for more details"

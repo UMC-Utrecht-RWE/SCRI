@@ -13,8 +13,7 @@ test_that("check_no_overlap returns TRUE for disjoint windows", {
 
 test_that("check_no_overlap handles empty and single-window lists", {
   expect_true(
-    length(suppressMessages(capture.output(r <- check_no_overlap(list())))) >=
-      0
+    length(suppressMessages(capture.output(r <- check_no_overlap(list())))) >= 0
   )
   expect_true(r)
   expect_output(

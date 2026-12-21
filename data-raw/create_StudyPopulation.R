@@ -14,7 +14,12 @@ create_study_population <- function(n = 100, seed = 123) {
   ids <- sprintf("%03d", seq_len(n))
   dose_1 <- as.Date("2021-01-01") + sample(0:730, n, replace = TRUE)
 
-  has_second_dose <- sample(c(TRUE, FALSE), n, replace = TRUE, prob = c(0.8, 0.2))
+  has_second_dose <- sample(
+    c(TRUE, FALSE),
+    n,
+    replace = TRUE,
+    prob = c(0.8, 0.2)
+  )
   gap_days <- sample(21:180, n, replace = TRUE)
   dose_2 <- as.Date(NA)
   dose_2 <- rep(dose_2, n)
@@ -23,10 +28,16 @@ create_study_population <- function(n = 100, seed = 123) {
   op_start_date <- dose_1 - sample(180:720, n, replace = TRUE)
   general_end_fup <- dose_1 + sample(120:730, n, replace = TRUE)
 
-  death_indicator <- sample(c(TRUE, FALSE), n, replace = TRUE, prob = c(0.1, 0.9))
+  death_indicator <- sample(
+    c(TRUE, FALSE),
+    n,
+    replace = TRUE,
+    prob = c(0.1, 0.9)
+  )
   death_date <- as.Date(NA)
   death_date <- rep(death_date, n)
-  death_date[death_indicator] <- dose_1[death_indicator] + sample(30:540, sum(death_indicator), replace = TRUE)
+  death_date[death_indicator] <- dose_1[death_indicator] +
+    sample(30:540, sum(death_indicator), replace = TRUE)
 
   dt <- data.table::data.table(
     id = ids,
