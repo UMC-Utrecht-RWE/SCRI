@@ -4,27 +4,42 @@
 \alias{compute_scri_stats}
 \title{Compute Summary Statistics for SCRI Model}
 \usage{
-compute_scri_stats(SCRI_analytical_dataset, reference_window, i_outcome)
+compute_scri_stats(
+  SCRI_analytical_dataset,
+  reference_window,
+  i_outcome,
+  design = "scri"
+)
 }
 \arguments{
-\item{SCRI_analytical_dataset}{A `data.table` containing the analytical dataset,
+\item{SCRI_analytical_dataset}{A `data.table` containing the analytical
+dataset,
 including the `event`, `length`, `window_name`, and `person_id` columns.}
 
 \item{reference_window}{A character string naming the reference window name}
 
 \item{i_outcome}{A character string naming the AESI or i_outcome of interest.}
+
+\item{design}{Study design, `"scri"` (default) or `"sccs"`. For `"sccs"` the
+model is a conditional Poisson regression: every event is expanded to a
+stratum that contains all windows of the individual, which gives the SCCS
+likelihood also when an individual has more than one event.}
 }
 \value{
-A named vector containing event counts, person-time, and IRR estimates
+A named vector containing event counts, person-time, and IRR
+estimates
 (with confidence intervals) for each comparison window.
 }
 \description{
-Computes count-based metrics and unadjusted incidence rate ratios (IRRs) for each
-exposure window in a Self Controlled Risk Interval Analysis (SCRI) framework. Uses conditional
+Computes count-based metrics and unadjusted incidence rate ratios (IRRs)
+for each exposure window in a Self Controlled Risk Interval Analysis (SCRI)
+framework. Uses conditional
 logistic regression to estimate IRRs, comparing event rates across windows.
 }
 \details{
-This function assumes a reference window named `"control"`. If there are
-no events in either the reference or comparison window, or if model fitting fails,
-a placeholder value of -88 is returned.
+This function assumes a reference window named `"control"`. If
+there are no events in either the reference or comparison window, or if
+model fitting fails,
+a placeholder value of -88 is returned. Windows of length zero have no
+finite offset and are left out of the model.
 }

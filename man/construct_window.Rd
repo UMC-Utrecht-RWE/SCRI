@@ -2,7 +2,8 @@
 % Please edit documentation in R/construct_window.R
 \name{construct_window}
 \alias{construct_window}
-\title{Compute start and end window dates for each individual in a study population based on metadata info. First step of the SCRI pipeline}
+\title{Compute start and end window dates for each individual in a study population
+based on metadata info. First step of the SCRI pipeline}
 \usage{
 construct_window(
   study_population,
@@ -12,17 +13,29 @@ construct_window(
 )
 }
 \arguments{
-\item{study_population}{data frame containing one row per unit of observation, reference date column specified in window_metadata, any other information}
+\item{study_population}{data frame containing one row per unit of
+observation, reference date column specified in window_metadata, any other
+information}
 
-\item{window_metadata}{metadatat file specifying window names/types, reference date columns, start and length of windows (see details)}
+\item{window_metadata}{metadatat file specifying window names/types,
+reference date columns, start and length of windows (see details). Either
+a static table (the same offsets for everyone, crossed with every
+reference date), or an id-level table that also has the `id_column` and a
+`reference_date_name` column, as returned by [compute_control_windows()],
+in which case each individual gets its own offsets.}
 
-\item{reference_date_name}{A character vector indicating which column(s) in the study population to use as index date(s).}
+\item{reference_date_name}{A character vector indicating which column(s) in
+the study population to use as index date(s).}
 
-\item{id_column}{column name identifying the unique unit of observation in the study population}
+\item{id_column}{column name identifying the unique unit of observation in
+the study population}
 }
 \value{
-a data.table object with the same columns as study_population, plus start_ and end_ window dates for each window type supplied in window_metadata
+a data.table object with the same columns as study_population, plus
+  start_ and end_ window dates for each window type supplied in
+  window_metadata
 }
 \description{
-Compute start and end window dates for each individual in a study population based on metadata info. First step of the SCRI pipeline
+Compute start and end window dates for each individual in a study population
+based on metadata info. First step of the SCRI pipeline
 }

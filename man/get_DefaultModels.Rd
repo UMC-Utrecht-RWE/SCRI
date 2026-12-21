@@ -2,14 +2,19 @@
 % Please edit documentation in R/get_models.R
 \name{get_DefaultModels}
 \alias{get_DefaultModels}
-\title{Get Default SCRI Model}
+\title{Get Default Model for a Study Design}
 \usage{
-get_DefaultModels()
+get_DefaultModels(design = "scri")
+}
+\arguments{
+\item{design}{Study design, one of the `design_name` values of
+`DefaultModels` (`"scri"` or `"sccs"`). Default is `"scri"`.}
 }
 \value{
 A character string with the default model name.
 }
 \description{
-This function returns the default model name used in SCRI analysis.
+This function returns the default model name used in the analysis of a
+self-controlled design.
 }
 \keyword{internal}

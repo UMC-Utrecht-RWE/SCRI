@@ -38,3 +38,27 @@ The main workflow is built around `scri()`, which combines the individual steps 
 ### Getting started
 
 See the package vignette and function documentation for a complete worked example and details on data requirements, window construction, and model configuration.
+
+## SCCS design
+
+The same pipeline can run a self-controlled case series (SCCS) with `design = "sccs"`. Instead of a fixed control window, the control time of each person is their observation period outside of the exposure windows:
+
+- The **observation period** is taken from `start_followup_criteria` (latest date) and `end_followup_criteria` (earliest date); no extra input is needed.
+- `window_metadata` holds only the **exposure windows** (e.g. `risk`). Before windows are constructed, `compute_control_windows()` clips them to each person's observation period and adds the person-specific windows `control_pre` and `control_post`. The result is an id-level metadata table that `construct_window()` accepts.
+- Control time before and after exposure is **pooled** into a single `control` window, which is the default `reference_window`.
+- The model is a conditional Poisson regression. Use `only_first_date = FALSE` to analyse recurrent events.
+
+``` r
+result <- scri(
+  study_population = study_population,
+  window_metadata = window_metadata, # exposure windows only
+  records_table = records_table,
+  reference_date_name = "covid_vaccine_1",
+  start_followup_criteria = "op_start_date",
+  end_followup_criteria = c("death_date", "general_end_fup"),
+  only_first_date = FALSE,
+  design = "sccs"
+)
+```
+
+The SCCS design assumes that observation does not depend on the occurrence of the event.

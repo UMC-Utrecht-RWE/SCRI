@@ -2,6 +2,7 @@
 
 export(add_records)
 export(apply_analysis)
+export(compute_control_windows)
 export(compute_scri_stats)
 export(construct_window)
 export(get_ValidModels)

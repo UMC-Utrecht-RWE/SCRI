@@ -16,37 +16,63 @@ scri(
   end_followup_criteria,
   strata_column_name = NULL,
   only_first_date = TRUE,
-  save_intermediate = NULL
+  save_intermediate = NULL,
+  design = c("scri", "sccs")
 )
 }
 \arguments{
-\item{study_population}{A `data.table` with one row per individual and relevant date columns. Must include the reference date(s) and follow-up criteria.}
+\item{study_population}{A `data.table` with one row per individual and
+relevant date columns. Must include the reference date(s) and follow-up
+criteria.}
 
-\item{window_metadata}{A `data.table` describing exposure and control windows, their types, and how they are anchored to the study population.}
+\item{window_metadata}{A `data.table` describing exposure and control
+windows, their types, and how they are anchored to the study population.}
 
-\item{window_priority}{Optional long or MxM priority table. If NULL, the generic package configuration is used.}
+\item{window_priority}{Optional long or MxM priority table. If NULL, the
+generic package configuration is used.}
 
-\item{records_table}{A `data.table` with the records related to the outcomes. This is composed by id, date and value of the record.}
+\item{records_table}{A `data.table` with the records related to the outcomes.
+This is composed by id, date and value of the record.}
 
 \item{time_varying_table}{TO_BE_DEFINED}
 
-\item{reference_date_name}{A character vector indicating which column(s) in the study population to use as index date(s).}
+\item{reference_date_name}{A character vector indicating which column(s) in
+the study population to use as index date(s).}
 
-\item{reference_window}{A name of the window to which we want to compare this h
-as to be a combination between window_name and reerence name e.g: clean_lookback_pre_covid_vaccine_1}
+\item{reference_window}{A name of the window to which we want to compare this
+  h
+as to be a combination between window_name and reerence name e.g:
+clean_lookback_pre_covid_vaccine_1}
 
-\item{start_followup_criteria}{A character vector of column names defining when follow-up starts.}
+\item{start_followup_criteria}{A character vector of column names defining
+when follow-up starts.}
 
-\item{end_followup_criteria}{A character vector of column names defining when follow-up ends. These will be used for censoring and trimming windows.}
+\item{end_followup_criteria}{A character vector of column names defining when
+follow-up ends. These will be used for censoring and trimming windows.}
 
-\item{strata_column_name}{A name of a strata column used to stratify the analysis}
+\item{strata_column_name}{A name of a strata column used to stratify the
+analysis}
 
-\item{only_first_date}{A boolean indicating whether to only use the first date. Default is FALSE.}
+\item{only_first_date}{A boolean indicating whether to only use the first
+date. Default is FALSE.}
 
-\item{save_intermediate}{A path to a folder where the different intermediat file are saved}
+\item{save_intermediate}{A path to a folder where the different intermediat
+file are saved}
+
+\item{design}{Study design: `"scri"` (default) or `"sccs"`. With `"sccs"`
+the observation period of each individual is taken from
+`start_followup_criteria` (latest date) and `end_followup_criteria`
+(earliest date), `window_metadata` holds the exposure (risk) windows only,
+and the control windows are computed per individual as the observation
+period outside of the exposure windows (see
+[compute_control_windows()]). The control time before and after the
+exposure windows is pooled into one window named `control`, which is the
+default `reference_window`. The model is a conditional Poisson regression.}
 }
 \value{
-An object representing the cleaned set of windows for each individual (typically a `data.table`). The structure depends on downstream internal processing steps.
+An object representing the cleaned set of windows for each individual
+  (typically a `data.table`). The structure depends on downstream internal
+  processing steps.
 }
 \description{
 The `scri()` function is an all-in-one workflow that automatically executes
@@ -56,15 +82,32 @@ preparation, and model fitting.
 \details{
 The function performs several internal steps:
 \itemize{
-  \item Validates that the structure and content of `study_population` and `window_metadata` are correctly defined
+\item Validates that the structure and content of `study_population` and
+  `window_metadata` are correctly defined
   \item Computes exposure and control windows based on the provided metadata
   \item Trims windows using censoring criteria from `end_followup_criteria`
 }
 
+For `design = "sccs"` the analysis additionally
+\itemize{
+  \item derives the control windows of each individual from the observation
+  period before windows are constructed (the id-level window metadata is
+  saved as `sccs_window_metadata.csv` when `save_intermediate` is set),
+  \item pools the control windows before and after exposure into `control`,
+  \item does not require a `window_priority` (overlap rules between windows
+  of different reference dates are only applied when one is given; it must
+  then include `control_pre` and `control_post`),
+  \item expects `only_first_date = FALSE` for recurrent events, because
+  `TRUE` (the default) keeps only the first event of each individual.
+}
+The SCCS design assumes that the observation period does not depend on the
+occurrence of the event.
+
 If needed, users can also run the validation helpers independently:
 `validate_study_population()` and `validate_window_metadata()`.
 
-Note: The column name `int_censdate` is reserved for internal use. The function will stop if it is included in `end_followup_criteria`.
+Note: The column name `int_censdate` is reserved for internal use. The
+function will stop if it is included in `end_followup_criteria`.
 }
 \examples{
 \dontrun{

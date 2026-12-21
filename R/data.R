@@ -37,7 +37,7 @@
 #' each study design type. This allows different self-controlled study designs
 #' (SCRI, SCCS, SCAD, CCS) to have different default models.
 #'
-#' @format A data frame with 4 rows and 2 columns:
+#' @format A data frame with 2 rows and 2 columns:
 #' \describe{
 #'   \item{design_name}{Character. Study design identifier
 #'     (e.g., "scri", "sccs", "scad", "ccs").}
@@ -52,9 +52,8 @@
 #' Current defaults by design:
 #' \itemize{
 #'   \item \strong{scri}: Self-Controlled Risk Interval -> log_reg
-#'   \item \strong{sccs}: Self-Controlled Case Series -> log_reg
-#'   \item \strong{scad}: Self-Controlled Age-Dependent -> log_reg
-#'   \item \strong{ccs}: Case-Cohort Study -> log_reg
+#'   \item \strong{sccs}: Self-Controlled Case Series -> log_reg (conditional
+#'   Poisson regression, fitted through a conditional logistic regression)
 #' }
 #'
 #' To change the default model for a design, update the corresponding row in

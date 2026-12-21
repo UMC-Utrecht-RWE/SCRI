@@ -12,21 +12,25 @@ get_ValidModels <- function() {
   return(ValidModels)
 }
 
-#' Get Default SCRI Model
+#' Get Default Model for a Study Design
 #'
-#' This function returns the default model name used in SCRI analysis.
+#' This function returns the default model name used in the analysis of a
+#' self-controlled design.
+#'
+#' @param design Study design, one of the `design_name` values of
+#'   `DefaultModels` (`"scri"` or `"sccs"`). Default is `"scri"`.
 #'
 #' @return A character string with the default model name.
 #' @keywords internal
 #'
-get_DefaultModels <- function() {
+get_DefaultModels <- function(design = "scri") {
   # Get the loaded data from the package namespace
   DefaultModels <- get("DefaultModels", envir = asNamespace("SCRI"))
 
-  # Extract the default model for SCRI design
+  # Extract the default model for the requested design
   if ("design_name" %in% names(DefaultModels)) {
     default_model <- DefaultModels[
-      DefaultModels$design_name == "scri", "model_name"
+      DefaultModels$design_name == design, "model_name"
     ]
   } else {
     # Fallback: assume first row is the default if design_name column
@@ -35,7 +39,7 @@ get_DefaultModels <- function() {
   }
 
   if (length(default_model) == 0) {
-    stop("No default model is configured for SCRI")
+    stop(paste0("No default model is configured for ", toupper(design)))
   }
   return(default_model)
 }

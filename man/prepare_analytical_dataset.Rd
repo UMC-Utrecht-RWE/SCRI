@@ -7,25 +7,38 @@
 prepare_analytical_dataset(
   SCRI_identified_records,
   strata_column_name = NULL,
-  only_first_date = FALSE
+  only_first_date = FALSE,
+  pooled_windows = NULL
 )
 }
 \arguments{
-\item{SCRI_identified_records}{A data.table containing SCRI identified records with columns:
-id, outcome, window_name, window_length, date}
+\item{SCRI_identified_records}{A data.table containing SCRI identified
+records with columns:
+     id, outcome, window_name, window_length, date}
 
-\item{strata_column_name}{Character string specifying the column name in study_population
-to use for stratification. Default is NULL (no stratification).}
+\item{strata_column_name}{Character string specifying the column name in
+study_population
+     to use for stratification. Default is NULL (no stratification).}
 
 \item{only_first_date}{Logical. If TRUE, only the first event is considered.
 If FALSE, all events are summed. Default is FALSE.}
+
+\item{pooled_windows}{Optional named list used to pool several windows into
+one before the analysis, e.g. `list(control = c("control_pre",
+"control_post"))`. Within each individual and reference date the events and
+the window lengths of the listed windows are added up and reported under
+the name of the list element. The SCCS design uses this to combine the
+control time before and after the exposure windows into a single baseline
+window. Default is NULL (no pooling).}
 }
 \value{
 A data.table with processed data ready for analysis
 }
 \description{
-This function processes a dataset of SCRI (Self Controlled Risk Interval Analysis) identified records
-and prepares it for further analytical use. It can aggregate events by patient ID and
+This function processes a dataset of SCRI (Self Controlled Risk Interval
+Analysis) identified records
+and prepares it for further analytical use. It can aggregate events by
+patient ID and
 optionally merge with a stratification variable.
 }
 \examples{

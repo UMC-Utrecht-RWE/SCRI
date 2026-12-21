@@ -64,17 +64,32 @@ wrangle_window <- function(sp_windows_object,
 
   # create a matrix which is an ordered set of window start-end pairs form
   # earliest to latest
-  # first, check that all columns are the same rank
-
-  col_ranks <- apply(sp_windows_object[, ..start_names], 1, rank)
-  if (!all(col_ranks == col_ranks[, 1])) {
+  # first, check that all windows are in the same order for every individual.
+  # Windows that are missing (NA) for an individual (e.g. a control window that
+  # is empty for that person) are ignored in the comparison.
+  start_numeric <- do.call(cbind, lapply(start_names, function(start_col) {
+    as.numeric(sp_windows_object[[start_col]])
+  }))
+  colnames(start_numeric) <- start_names
+  same_ordering <- TRUE
+  if (ncol(start_numeric) > 1) {
+    for (i in seq_len(ncol(start_numeric) - 1)) {
+      for (j in seq(i + 1, ncol(start_numeric))) {
+        window_order <- sign(start_numeric[, i] - start_numeric[, j])
+        if (length(unique(window_order[!is.na(window_order)])) > 1) {
+          same_ordering <- FALSE
+        }
+      }
+    }
+  }
+  if (!same_ordering) {
     stop(paste0(
       "current functionality assumes the same ordering of windows within ",
       "each individual"
     ))
   }
   # then create the matrix of window start-end-pairs
-  start_names_ordered <- names(col_ranks[, 1])
+  start_names_ordered <- start_names
   window_pairs <- cbind(
     start_names_ordered,
     paste0("end_", sub("start_", "", start_names_ordered))
@@ -301,7 +316,7 @@ wrangle_window <- function(sp_windows_object,
 
 
   if (length(censoring_dates) == 1) {
-    sp_windows_object[, int_censdate := censoring_dates]
+    sp_windows_object[, int_censdate := get(censoring_dates)]
   } else {
     # first extract any censoring dates
     # get minimum date per row and handle NAs

@@ -15,6 +15,8 @@
 #' clean_lookback_pre_covid_vaccine_1
 #' @param strata_column_name A name of a strata column used to stratify the
 #'   analysis
+#' @param design Study design, `"scri"` (default) or `"sccs"`. See
+#'   [compute_scri_stats()].
 #' @return A data frame with the combined SCRI results for all outcomes.
 #'
 #' @export
@@ -26,7 +28,9 @@
 apply_analysis <- function(SCRI_analytical_dataset,
                            reference_date_name,
                            reference_window,
-                           strata_column_name = NULL) {
+                           strata_column_name = NULL,
+                           design = "scri") {
+  design <- match.arg(design, c("scri", "sccs"))
   # Input validation ----
   if (!data.table::is.data.table(SCRI_analytical_dataset)) {
     stop("`SCRI_analytical_dataset` must be a data.table.")
@@ -95,7 +99,8 @@ apply_analysis <- function(SCRI_analytical_dataset,
           SCRI_analytical_dataset =
             SCRI_analytical_dataset[outcome %in% i_outcome],
           reference_window = reference_window,
-          i_outcome = i_outcome
+          i_outcome = i_outcome,
+          design = design
         )
         df_res <- rbind(df_res, this_est)
       }
@@ -107,7 +112,8 @@ apply_analysis <- function(SCRI_analytical_dataset,
         SCRI_analytical_dataset =
           SCRI_analytical_dataset[outcome %in% i_outcome],
         reference_window = reference_window,
-        i_outcome = i_outcome
+        i_outcome = i_outcome,
+        design = design
       )
       df_res <- rbind(df_res, this_est)
     }

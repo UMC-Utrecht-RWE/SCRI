@@ -195,11 +195,15 @@ validate_construct_window <- function(sp_windows_object, window_metadata) {
 #' Validate Model to be used
 #'
 #' This function validates model_name against the valid models for SCRI.
+#' @param model_name Name of the model, or NULL to use the default model of
+#'   `design`.
+#' @param design Study design (`"scri"` or `"sccs"`) used to look up the default
+#'   model when `model_name` is NULL.
 #' @keywords internal
-validate_model_name <- function(model_name) {
+validate_model_name <- function(model_name, design = "scri") {
   ValidModels <- get_ValidModels()
   if (is.null(model_name)) {
-    model_name <- get_DefaultModels()
+    model_name <- get_DefaultModels(design)
     message(paste0("Model name empty. Selected as default model: ", model_name))
   }
   assertthat::assert_that(is.character(model_name),

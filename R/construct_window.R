@@ -5,7 +5,11 @@
 #'   observation, reference date column specified in window_metadata, any other
 #'   information
 #' @param window_metadata metadatat file specifying window names/types,
-#'   reference date columns, start and length of windows (see details)
+#'   reference date columns, start and length of windows (see details). Either
+#'   a static table (the same offsets for everyone, crossed with every
+#'   reference date), or an id-level table that also has the `id_column` and a
+#'   `reference_date_name` column, as returned by [compute_control_windows()],
+#'   in which case each individual gets its own offsets.
 #' @param reference_date_name A character vector indicating which column(s) in
 #'   the study population to use as index date(s).
 #' @param id_column column name identifying the unique unit of observation in
@@ -34,25 +38,49 @@ construct_window <- function(study_population,
     by = id_column
   )
 
-  # Convert to data.table
-  reference_date_table <- data.table::data.table(reference_date_name)
-  # Add a dummy key column to both
-  reference_date_table[, key := 1]
-  window_metadata[, key := 1]
+  # work on a copy: the metadata is modified below and must not change in the
+  # caller's environment
+  window_metadata <- data.table::copy(data.table::as.data.table(window_metadata))
 
-  # Now perform the cross join
-  window_metadata <- data.table::merge.data.table(
-    window_metadata,
-    reference_date_table,
-    by = "key", # This means no matching columns (cross join)
-    allow.cartesian = TRUE
-  )
-  window_metadata[, key := NULL]
+  if (id_column %in% names(window_metadata)) {
+    # id-level metadata (e.g. person-specific SCCS control windows): merge on
+    # the individual and the reference date instead of crossing
+    required_cols <- c(
+      "reference_date_name", "outcome", "window_name",
+      "start_window", "length_window"
+    )
+    missing_cols <- setdiff(required_cols, names(window_metadata))
+    if (length(missing_cols) > 0) {
+      stop(paste0(
+        "id-level window_metadata is missing required columns: ",
+        paste(missing_cols, collapse = ", ")
+      ))
+    }
+    studypop_long <- data.table::merge.data.table(
+      studypop_long, window_metadata,
+      by = c(id_column, "reference_date_name"), allow.cartesian = TRUE
+    )
+  } else {
+    # Convert to data.table
+    reference_date_table <- data.table::data.table(reference_date_name)
+    # Add a dummy key column to both
+    reference_date_table[, key := 1]
+    window_metadata[, key := 1]
 
-  # merge with scri metadata to get the window information
-  studypop_long <- data.table::merge.data.table(studypop_long, window_metadata,
-    by = c("reference_date_name"), allow.cartesian = TRUE
-  )
+    # Now perform the cross join
+    window_metadata <- data.table::merge.data.table(
+      window_metadata,
+      reference_date_table,
+      by = "key", # This means no matching columns (cross join)
+      allow.cartesian = TRUE
+    )
+    window_metadata[, key := NULL]
+
+    # merge with scri metadata to get the window information
+    studypop_long <- data.table::merge.data.table(studypop_long, window_metadata,
+      by = c("reference_date_name"), allow.cartesian = TRUE
+    )
+  }
 
   # calculate start and end date of each window
   studypop_long[, start := reference_date + as.numeric(start_window)]

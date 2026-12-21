@@ -4,7 +4,14 @@
 \alias{validate_model_name}
 \title{Validate Model to be used}
 \usage{
-validate_model_name(model_name)
+validate_model_name(model_name, design = "scri")
+}
+\arguments{
+\item{model_name}{Name of the model, or NULL to use the default model of
+`design`.}
+
+\item{design}{Study design (`"scri"` or `"sccs"`) used to look up the default
+model when `model_name` is NULL.}
 }
 \description{
 This function validates model_name against the valid models for SCRI.

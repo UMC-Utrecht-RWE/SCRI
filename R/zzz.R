@@ -22,7 +22,12 @@ utils::globalVariables(c(
   "length_window", "log_length", "outcome", "overlapping_windows",
   "previous_end", "previous_window", "reference_date",
   "scri_identified_records",
-  "start", "start_window", "strata", "variable", "window_length", "window_name"
+  "start", "start_window", "strata", "variable", "window_length", "window_name",
+  # compute_control_windows(), pool_windows() and
+  # expand_events_conditional_poisson()
+  "reference_date_name", "obs_start", "obs_end", "join_key", "win_start",
+  "win_end", "clip_start", "clip_end", "pooled_name", "i.pooled_name",
+  "row_id", "case_row", "stratum_id", "id"
 
   # Add unquoted column names here if needed:
   # "column_name",
